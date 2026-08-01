@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "chatRooms": {
+      "$roomId": {
+        ".read": "auth != null && data.child('memberIds').child(auth.uid).val() == true",
+        ".write": "auth != null && data.child('memberIds').child(auth.uid).val() == true",
+        "memberIds": {
+          ".write": false
+        },
+        "messages": {
+          "$messageId": {
+            ".validate": "newData.hasChildren(['senderId','text','createdAt']) && newData.child('senderId').val() == auth.uid && newData.child('text').isString() && newData.child('text').val().length <= 2000"
+          }
+        }
+      }
+    },
+    "presence": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}

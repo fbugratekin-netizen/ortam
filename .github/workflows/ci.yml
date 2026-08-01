@@ -1,0 +1,41 @@
+name: ORTAM CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Static analysis
+        run: flutter analyze --no-pub
+      - name: Tests with coverage
+        run: flutter test --no-pub --coverage
+      - name: Build web
+        run: flutter build web --release --no-pub --dart-define=APP_ENV=development
+      - name: Build Android dev APK
+        run: flutter build apk --debug --flavor dev --no-pub --dart-define=APP_ENV=development
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ortam-ci-artifacts
+          path: |
+            build/web
+            build/app/outputs/flutter-apk/*dev-debug.apk
+            coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14

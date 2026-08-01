@@ -1,0 +1,49 @@
+abstract final class AppRoutes {
+  static const bootstrap = '/';
+  static const welcome = '/welcome';
+  static const login = '/login';
+  static const register = '/register';
+  static const onboarding = '/onboarding';
+  static const emailVerification = '/auth/verify-email';
+  static const identityCompletion = '/auth/complete-identity';
+  static const updatePassword = '/auth/update-password';
+  static const accountRestricted = '/auth/restricted';
+  static const accountSessions = '/profile/safety/sessions';
+  static const verification = '/profile/safety/verification';
+  static const reports = '/profile/safety/reports';
+  static const terms = '/legal/terms';
+  static const privacyPolicy = '/legal/privacy';
+
+  static const notifications = '/notifications';
+
+  static const home = '/home';
+  static const neighborhood = '/neighborhood';
+  static const chat = '/chat';
+  static const profile = '/profile';
+
+  static const single = '/single';
+  static const duo = '/duo';
+  static const university = '/university';
+  static const neighborhoodDetail = '/neighborhood/:id';
+  static const planDetail = '/plan/:id';
+  static const createPlan = '/plan/create';
+  static const allPlans = '/plans/all';
+  static const campusDetail = '/campus/:id';
+  static const campusPostComments = '/campus-post/:id/comments';
+  static const chatRoom = '/chat/room/:id';
+  static const call = '/call/:roomId';
+  static const friends = '/friends';
+  static const friendInvite = '/friend-invite/:code';
+  static const duoInvite = '/join/duo/:code';
+  static const userProfile = '/user/:id';
+  static const cityEvents = '/events';
+  static const openCommunity = '/community/open';
+  static const plus = '/plus';
+  static const editProfile = '/profile/edit';
+  static const preferences = '/profile/preferences';
+  static const privacy = '/profile/privacy';
+  static const safety = '/profile/safety';
+  static const blockedUsers = '/profile/safety/blocked-users';
+  static const accountData = '/profile/safety/account-data';
+  static const support = '/profile/support';
+}

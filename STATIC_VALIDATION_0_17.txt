@@ -1,0 +1,16 @@
+ORTAM 0.17 CANONICAL VALIDATION
+Date: 2026-08-01
+Environment Flutter SDK: AVAILABLE
+Environment Dart SDK: AVAILABLE
+
+[PASS] flutter pub get
+[PASS] dart format
+[PASS] flutter analyze --no-pub: No issues found
+[PASS] flutter test --no-pub: 82 tests passed
+[PASS] flutter build web --release --no-pub
+[PASS] Android debug APK generated with AGP 8.11.1 / Gradle 8.14.3
+[PASS] app-debug.apk SHA-256: ECFB9BCE2C9286E298820F79F432C890FE576EC9E8ECC363CD9BB429FBF760BB
+
+Supabase/Firebase/provider/store deployment still requires the project owner's
+accounts and secrets listed in DEPLOY_SUPABASE_0_17.md. Local success is not
+reported as proof of those external deployments.

@@ -1,0 +1,71 @@
+{
+  "version": "0.17.0+17",
+  "canonical": true,
+  "generated_at": "2026-08-01",
+  "validation_environment": {
+    "flutter_sdk_available": true,
+    "dart_sdk_available": true,
+    "flutter_analyze": "passed",
+    "flutter_tests": "82 passed",
+    "release_web_build": "passed",
+    "android_debug_apk": "passed"
+  },
+  "implemented": [
+    {
+      "id": "external_profile_cards_and_sync",
+      "status": "implemented",
+      "live_requirement": "migrations 0011-0013, Edge Functions and provider secrets",
+      "notes": "Spotify PKCE, Steam OpenID, verified Letterboxd link, refresh/disconnect/privacy/order and fallback states"
+    },
+    {
+      "id": "movie_and_taste_similarity",
+      "status": "implemented",
+      "live_requirement": "movie-taste, taste-sync and TMDB secret",
+      "notes": "TMDB movie/director/genre/keyword features; confidence-gated source and overall scores"
+    },
+    {
+      "id": "plus_taste_matching",
+      "status": "implemented",
+      "live_requirement": "store products and server receipt credentials",
+      "notes": "Info-first purchase flow; server-authoritative entitlement, sources and minimum score"
+    },
+    {
+      "id": "single_duo_mutual_approval",
+      "status": "implemented",
+      "live_requirement": "Supabase Realtime and migrations 0011/0018",
+      "notes": "Rooms open only after all required approvals; cancellation and expiration are server-authoritative"
+    },
+    {
+      "id": "chat_notifications_social",
+      "status": "implemented",
+      "live_requirement": "migrations 0010/0019 and Realtime",
+      "notes": "Realtime messages, receipts, friends, communities, events and defensive notifications"
+    },
+    {
+      "id": "call_media_gateway",
+      "status": "implemented",
+      "live_requirement": "provider endpoints, CALL_MEDIA_CLIENT_URL and function secrets",
+      "notes": "Neutral in-app media client, real permissions, call states, health/quota checks and A/B/C initial failover"
+    },
+    {
+      "id": "privacy_location_moderation_data_rights",
+      "status": "implemented",
+      "live_requirement": "migration 0017 and account Edge Functions",
+      "notes": "PostGIS distance, opt-in location, RLS, reporting/blocking, export and account deletion"
+    }
+  ],
+  "external_configuration_required": [
+    "Supabase project deployment for migrations 0001-0019 and Edge Functions",
+    "Spotify, Steam and TMDB developer credentials",
+    "Firebase project and platform configuration",
+    "Store products and server receipt credentials",
+    "At least one call provider plus neutral HTTPS media client",
+    "Platform signing, domains and legal business metadata"
+  ],
+  "known_boundary": [
+    {
+      "id": "active_call_provider_handoff",
+      "reason": "A failed provider can be replaced during creation/retry; seamless migration of an already connected media stream is not guaranteed"
+    }
+  ]
+}

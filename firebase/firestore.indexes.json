@@ -1,0 +1,23 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "plans",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "status", "order": "ASCENDING"},
+        {"fieldPath": "district", "order": "ASCENDING"},
+        {"fieldPath": "startsAt", "order": "ASCENDING"}
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "city", "order": "ASCENDING"},
+        {"fieldPath": "district", "order": "ASCENDING"},
+        {"fieldPath": "lastActiveAt", "order": "DESCENDING"}
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
